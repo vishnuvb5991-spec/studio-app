@@ -167,4 +167,6 @@ secrets or a Supabase service-role key in a browser or Flutter application.
 
 ## 📄 License
 
-MIT License - Feel free to use for your studio business!
+**Proprietary — All Rights Reserved.** Copyright © 2026 Vishnu V.B.
+
+This repository is confidential and proprietary. Forking, copying, modifying, redistributing, or using this code in any form without prior written permission is strictly prohibited. See the [LICENSE](LICENSE) file for full terms.
