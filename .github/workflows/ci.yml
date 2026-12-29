@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  django-tests:
+    name: Django API Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend-django
+    env:
+      DEBUG: "False"
+      SECRET_KEY: "ci-test-secret-key-not-for-production"
+      DATABASE_URL: "sqlite:///:memory:"
+      ALLOWED_HOSTS: "localhost,127.0.0.1,testserver"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend-django/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Django system check
+        run: python manage.py check
+
+      - name: Run automated tests
+        run: python manage.py test accounts bookings payments --verbosity=2
+
+  web-admin-build:
+    name: React Web Admin Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web-admin
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build production bundle
+        run: npm run build
