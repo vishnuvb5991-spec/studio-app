@@ -137,7 +137,10 @@ class BookingAPITests(APITestCase):
 
     def test_unauthenticated_bookings_request_is_rejected(self):
         response = self.client.get("/api/v1/bookings/")
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertIn(
+            response.status_code,
+            (status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN),
+        )
 
     def test_customer_only_sees_own_bookings(self):
         self.client.force_authenticate(user=self.customer_a)

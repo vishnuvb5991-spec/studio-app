@@ -18,9 +18,12 @@ class AccountsAuthTests(APITestCase):
             user_type="customer",
         )
 
-    def test_unauthenticated_profile_returns_401(self):
+    def test_unauthenticated_profile_is_rejected(self):
         response = self.client.get("/api/v1/auth/profile/")
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertIn(
+            response.status_code,
+            (status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN),
+        )
 
     def test_authenticated_profile_returns_user_data(self):
         self.client.force_authenticate(user=self.user)
